@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aksi Hijau Tangsel - Pemuda Peduli Lingkungan</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Custom Glowing and Glassmorphism details */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .text-glow {
+            text-shadow: 0 0 15px rgba(16, 185, 129, 0.4);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #10b981;
+            border-radius: 4px;
+        }
+
+        /* Game bounce animation */
+        @keyframes bounce-slow {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .bounce-element {
+            animation: bounce-slow 3s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#10b981',
+                            600: '#059669',
+                            700: '#047857',
+                            900: '#064e3b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-800 overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- Custom Toast Container for elegant error and success alerts (No alert() used) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+    </div>
+
+    <header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 glass-nav border-b border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2">
+                    <div class="bg-brand-500 text-white p-2 rounded-xl shadow-md shadow-brand-500/20">
+                        <i data-lucide="leaf" class="w-6 h-6"></i>
+                    </div>
+                    <span class="text-xl font-bold tracking-tight text-slate-900">Aksi <span
+                            class="text-brand-500">Hijau</span></span>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#tentang"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors">Tentang
+                        Kami</a>
+                    <a href="#kalkulator"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors">Dampak</a>
+                    <a href="#donasi"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors">Proyek</a>
+                    <a href="#peta"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors">Peta Aksi</a>
+                    <a href="#game"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors">Pojok
+                        Edukasi</a>
+                    <a href="#relawan"
+                        class="text-sm font-medium text-slate-600 hover:text-brand-500 transition-colors">Jadi
+                        Relawan</a>
+                </nav>
+
+                <!-- Action Button desktop -->
+                <div class="hidden md:flex items-center gap-4">
+                    <a href="#donasi"
+                        class="bg-brand-500 hover:bg-brand-600 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-brand-500/20 hover:shadow-brand-500/30 transition-all flex items-center gap-2">
+                        <i data-lucide="heart" class="w-4 h-4"></i> Donasi Sekarang
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <button onclick="toggleMobileMenu()"
+                    class="md:hidden text-slate-700 hover:text-brand-500 focus:outline-none p-2 rounded-lg hover:bg-slate-100 transition-all">
+                    <i data-lucide="menu" id="menu-icon-hamburger" class="w-6 h-6"></i>
+                    <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu"
+            class="hidden md:hidden bg-white border-b border-slate-200 shadow-inner px-4 pt-2 pb-6 flex flex-col gap-3">
+            <a href="#tentang" onclick="toggleMobileMenu()"
+                class="block py-2 px-3 hover:bg-brand-50 rounded-lg text-slate-700 font-medium transition-all">Tentang
+                Kami</a>
+            <a href="#kalkulator" onclick="toggleMobileMenu()"
+                class="block py-2 px-3 hover:bg-brand-50 rounded-lg text-slate-700 font-medium transition-all">Dampak</a>
+            <a href="#donasi" onclick="toggleMobileMenu()"
+                class="block py-2 px-3 hover:bg-brand-50 rounded-lg text-slate-700 font-medium transition-all">Proyek
+                Donasi</a>
+            <a href="#peta" onclick="toggleMobileMenu()"
+                class="block py-2 px-3 hover:bg-brand-50 rounded-lg text-slate-700 font-medium transition-all">Peta
+                Aksi</a>
+            <a href="#game" onclick="toggleMobileMenu()"
+                class="block py-2 px-3 hover:bg-brand-50 rounded-lg text-slate-700 font-medium transition-all">Pojok
+                Edukasi</a>
+            <a href="#relawan" onclick="toggleMobileMenu()"
+                class="block py-2 px-3 hover:bg-brand-50 rounded-lg text-slate-700 font-medium transition-all">Jadi
+                Relawan</a>
+            <a href="#donasi" onclick="toggleMobileMenu()"
+                class="mt-2 text-center bg-brand-500 text-white font-semibold py-3 rounded-xl shadow-lg block">
+                Donasi Sekarang
+            </a>
+        </div>
+    </header>
+
+    <main class="flex-grow pt-16 sm:pt-20">
+        <!-- Hero Section -->
+        <section class="relative bg-gradient-to-b from-brand-50 via-white to-slate-50 overflow-hidden py-12 md:py-24">
+            <!-- Background Blob Deco -->
+            <div
+                class="absolute top-0 right-0 -mr-24 -mt-24 w-96 h-96 bg-brand-100 rounded-full blur-3xl opacity-60 pointer-events-none">
+            </div>
+            <div
+                class="absolute bottom-0 left-0 -ml-24 -mb-24 w-96 h-96 bg-emerald-100 rounded-full blur-3xl opacity-50 pointer-events-none">
+            </div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Text Info -->
+                    <div class="lg:col-span-7 text-center lg:text-left">
+                        <div
+                            class="inline-flex items-center gap-2 bg-brand-100 border border-brand-200 text-brand-700 px-3 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-6">
+                            <span class="flex h-2.5 w-2.5 relative">
+                                <span
+                                    class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brand-500"></span>
+                            </span>
+                            Kolaborasi Pemuda Tangerang Selatan
+                        </div>
+                        <h1
+                            class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight leading-none mb-6">
+                            Pemuda Bergerak, <br>
+                            <span class="text-brand-500 text-glow">Tangsel Lebih Hijau</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-slate-600 mb-8 max-w-2xl mx-auto lg:mx-0">
+                            Kami adalah wadah pemuda peduli lingkungan di Tangerang Selatan yang berfokus pada
+                            pelestarian wilayah pesisir melalui penanaman mangrove dan edukasi pengelolaan sampah warga
+                            demi masa depan yang berkelanjutan.
+                        </p>
+
+                        <!-- CTA Buttons -->
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start items-center">
+                            <a href="#donasi"
+                                class="w-full sm:w-auto text-center bg-brand-500 hover:bg-brand-600 text-white font-bold px-8 py-4 rounded-xl shadow-xl shadow-brand-500/20 hover:shadow-brand-500/30 transition-all text-base flex items-center justify-center gap-2">
+                                <i data-lucide="heart" class="w-5 h-5"></i> Ikut Berdonasi
+                            </a>
+                            <a href="#game"
+                                class="w-full sm:w-auto text-center border-2 border-slate-200 hover:border-brand-500 hover:bg-brand-50 text-slate-700 font-bold px-8 py-4 rounded-xl transition-all text-base flex items-center justify-center gap-2 bg-white">
+                                <i data-lucide="gamepad-2" class="w-5 h-5 text-brand-500 animate-bounce"></i> Main Game
+                                Edukasi
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Hero Visual Card & Quick Stats -->
+                    <div class="lg:col-span-5 relative">
+                        <div
+                            class="bg-white p-6 sm:p-8 rounded-3xl shadow-xl border border-slate-100 relative bounce-element">
+                            <h3 class="font-bold text-slate-900 text-lg mb-4 flex items-center gap-2 border-b pb-3">
+                                <i data-lucide="trending-up" class="text-brand-500"></i> Akumulasi Capaian Aksi
+                            </h3>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <span class="text-xs text-slate-500 block mb-1">Total Dana Terkumpul</span>
+                                    <span id="hero-total-dana" class="text-xl sm:text-2xl font-bold text-slate-900">Rp
+                                        42.500.000</span>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <span class="text-xs text-slate-500 block mb-1">Total Bibit Tertanam</span>
+                                    <span id="hero-total-mangrove"
+                                        class="text-xl sm:text-2xl font-bold text-brand-600">2.150 Pohon</span>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <span class="text-xs text-slate-500 block mb-1">Warga Ter-edukasi</span>
+                                    <span id="hero-total-edukasi"
+                                        class="text-xl sm:text-2xl font-bold text-slate-900">840 KK</span>
+                                </div>
+                                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-100">
+                                    <span class="text-xs text-slate-500 block mb-1">Relawan Terdaftar</span>
+                                    <span id="hero-total-relawan"
+                                        class="text-xl sm:text-2xl font-bold text-brand-600">184 Pemuda</span>
+                                </div>
+                            </div>
+                            <div class="mt-4 text-xs text-center text-slate-400">
+                                Data terus diperbarui seiring berjalannya aksi nyata.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Impact Calculator Section -->
+        <section id="kalkulator" class="py-12 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div
+                    class="bg-gradient-to-br from-emerald-900 to-teal-950 rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-64 h-64 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none">
+                    </div>
+
+                    <div class="max-w-3xl mx-auto text-center mb-8 relative z-10">
+                        <h2 class="text-2xl sm:text-3xl font-bold mb-2">Simulasikan Dampak Donasimu</h2>
+                        <p class="text-emerald-200 text-sm sm:text-base">Geser nilai donasi di bawah ini untuk melihat
+                            seberapa besar perubahan lingkungan yang dapat kamu ciptakan bersama kami.</p>
+                    </div>
+
+                    <div class="max-w-2xl mx-auto bg-emerald-950/40 p-6 rounded-2xl border border-emerald-500/20 mb-8">
+                        <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-6">
+                            <span class="text-emerald-200 font-semibold text-sm">PILIH JUMLAH DONASI:</span>
+                            <span id="calc-amount-label" class="text-3xl font-extrabold text-brand-100 tracking-wide">Rp
+                                250.000</span>
+                        </div>
+
+                        <input id="impact-slider" type="range" min="15000" max="2000000" step="15000" value="250000"
+                            oninput="handleImpactSlider(this.value)"
+                            class="w-full h-3 bg-emerald-800 rounded-lg appearance-none cursor-pointer accent-brand-500 mb-6">
+
+                        <div class="flex justify-between text-xs text-emerald-300">
+                            <span>Min: Rp 15 Ribu</span>
+                            <span>Maks: Rp 2 Juta</span>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Impact Outputs -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div
+                            class="bg-emerald-800/40 p-4 rounded-xl border border-emerald-500/20 text-center flex flex-col justify-center items-center">
+                            <div class="bg-brand-500 text-white p-3 rounded-xl mb-3">
+                                <i data-lucide="sprout" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs text-emerald-200 uppercase tracking-widest block mb-1">Mangrove
+                                Tertanam</span>
+                            <span id="impact-mangrove" class="text-2xl font-bold text-white">16 Pohon</span>
+                            <p class="text-[11px] text-emerald-300 mt-1">Mengikat karbon di pesisir</p>
+                        </div>
+
+                        <div
+                            class="bg-emerald-800/40 p-4 rounded-xl border border-emerald-500/20 text-center flex flex-col justify-center items-center">
+                            <div class="bg-amber-500 text-white p-3 rounded-xl mb-3">
+                                <i data-lucide="trash-2" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs text-emerald-200 uppercase tracking-widest block mb-1">Kit Pengelolaan
+                                Sampah</span>
+                            <span id="impact-bins" class="text-2xl font-bold text-white">5 Paket</span>
+                            <p class="text-[11px] text-emerald-300 mt-1">Edukasi & sarana pemilahan</p>
+                        </div>
+
+                        <div
+                            class="bg-emerald-800/40 p-4 rounded-xl border border-emerald-500/20 text-center flex flex-col justify-center items-center">
+                            <div class="bg-blue-500 text-white p-3 rounded-xl mb-3">
+                                <i data-lucide="users" class="w-6 h-6"></i>
+                            </div>
+                            <span class="text-xs text-emerald-200 uppercase tracking-widest block mb-1">Warga
+                                Ter-edukasi</span>
+                            <span id="impact-education" class="text-2xl font-bold text-white">10 Keluarga</span>
+                            <p class="text-[11px] text-emerald-300 mt-1">Mengikuti pelatihan mandiri</p>
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-8">
+                        <button onclick="donateFromSlider()"
+                            class="bg-amber-500 hover:bg-amber-600 text-slate-900 font-extrabold px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-amber-500/20 inline-flex items-center gap-2">
+                            Ambil Bagian Sekarang <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section explaining Tangsel coastal challenges -->
+        <section id="tentang" class="py-16 bg-slate-50 border-t border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 lg:order-1">
+                        <div class="bg-white p-4 rounded-3xl shadow-lg border border-slate-100 relative">
+                            <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&q=80&w=800"
+                                onerror="this.src='https://placehold.co/600x400/047857/ffffff?text=Penanaman+Mangrove+Aksi+Hijau'"
+                                alt="Coastal Environment" class="rounded-2xl w-full h-80 object-cover">
+                            <div
+                                class="absolute bottom-8 left-8 bg-brand-900/90 text-white p-4 rounded-2xl backdrop-blur-sm max-w-xs border border-white/10">
+                                <span class="text-xs text-brand-300 block">Krisis Pesisir & Sampah</span>
+                                <p class="text-sm mt-1 font-medium">Laju abrasi meningkat serta kurangnya fasilitas
+                                    edukasi pemilahan sampah warga.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2">
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-2">Mengapa Kami
+                            Beraksi?</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 leading-tight mb-6">Merespon Tantangan
+                            Lingkungan Tangerang Selatan & Sekitarnya</h2>
+                        <p class="text-slate-600 mb-6 leading-relaxed">
+                            Meskipun Tangerang Selatan adalah kota modern, kita tidak terlepas dari tantangan ekologis.
+                            Wilayah pesisir terdekat mengalami peningkatan ancaman abrasi. Di sisi lain, tumpukan sampah
+                            domestik yang tidak terpilah memperburuk kualitas sanitasi dan lingkungan.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="bg-brand-100 text-brand-600 p-2.5 rounded-xl mt-1">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Solusi Berbasis Nature-Based</h4>
+                                    <p class="text-sm text-slate-600">Rehabilitasi ekosistem pesisir dengan bibit
+                                        mangrove pilihan bersama pakar lokal.</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4">
+                                <div class="bg-amber-100 text-amber-700 p-2.5 rounded-xl mt-1">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-900">Edukasi Sampah 3R untuk Warga</h4>
+                                    <p class="text-sm text-slate-600">Mendatangi RT/RW guna melatih warga memilah sampah
+                                        dari sumber utama rumah tangga.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Active Crowdfunding Campaigns -->
+        <section id="donasi" class="py-16 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-2">Program
+                        Aktif</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Galang Dana Pilihan Pemuda</h2>
+                    <p class="text-slate-600">Pilih kampanye yang ingin kamu dukung. Setiap kontribusimu langsung
+                        tersalurkan untuk pembelanjaan kebutuhan aksi lapangan.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+
+                    <!-- Campaign 1 Card -->
+                    <div
+                        class="bg-white border border-slate-100 rounded-3xl shadow-lg hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-slate-100">
+                                <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&q=80&w=800"
+                                    onerror="this.src='https://placehold.co/600x400/047857/ffffff?text=Penanaman+Mangrove'"
+                                    alt="Mangrove" class="w-full h-full object-cover">
+                                <span
+                                    class="absolute top-4 left-4 bg-brand-500 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow">Sisa
+                                    24 Hari</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-xl text-slate-900 mb-2">Reboisasi Mangrove Pesisir &
+                                    Konservasi Sabuk Hijau</h3>
+                                <p class="text-sm text-slate-600 mb-6">Membeli & menanam bibit mangrove jenis Rhizophora
+                                    mucronata untuk menahan laju abrasi pantai dan tempat berkembang biak biota air.</p>
+
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-xs sm:text-sm">
+                                        <span class="text-slate-500">Terkumpul: <strong class="text-slate-900"
+                                                id="camp1-raised-label">Rp 28.500.000</strong></span>
+                                        <span class="text-brand-600 font-bold" id="camp1-pct-label">57%</span>
+                                    </div>
+                                    <!-- ProgressBar -->
+                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="camp1-progressbar"
+                                            class="h-full bg-brand-500 rounded-full transition-all duration-1000"
+                                            style="width: 57%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-400">
+                                        <span>Target: Rp 50.000.000</span>
+                                        <span>72 Donatur</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-t border-slate-100">
+                            <button onclick="openDonationModal('camp1')"
+                                class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="heart" class="w-4 h-4"></i> Donasi Mangrove
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Campaign 2 Card -->
+                    <div
+                        class="bg-white border border-slate-100 rounded-3xl shadow-lg hover:shadow-xl transition-all overflow-hidden flex flex-col justify-between">
+                        <div>
+                            <div class="relative h-64 bg-slate-100">
+                                <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&q=80&w=800"
+                                    onerror="this.src='https://placehold.co/600x400/047857/ffffff?text=Edukasi+Sampah+Warga'"
+                                    alt="Sampah" class="w-full h-full object-cover">
+                                <span
+                                    class="absolute top-4 left-4 bg-brand-500 text-white font-bold text-xs px-3 py-1.5 rounded-full shadow">Sisa
+                                    45 Hari</span>
+                            </div>
+                            <div class="p-6">
+                                <h3 class="font-bold text-xl text-slate-900 mb-2">Penyuluhan & Pengadaan Tong Sampah
+                                    Pilah RT/RW</h3>
+                                <p class="text-sm text-slate-600 mb-6">Penyaluran tong sampah khusus pemisahan
+                                    organik/anorganik ke RT/RW serta mengedukasi warga agar mampu mengurangi pembuangan
+                                    akhir ke TPA.</p>
+
+                                <div class="space-y-3 mb-6">
+                                    <div class="flex justify-between text-xs sm:text-sm">
+                                        <span class="text-slate-500">Terkumpul: <strong class="text-slate-900"
+                                                id="camp2-raised-label">Rp 14.000.000</strong></span>
+                                        <span class="text-brand-600 font-bold" id="camp2-pct-label text-glow">46%</span>
+                                    </div>
+                                    <!-- ProgressBar -->
+                                    <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+                                        <div id="camp2-progressbar"
+                                            class="h-full bg-brand-500 rounded-full transition-all duration-1000"
+                                            style="width: 46%"></div>
+                                    </div>
+                                    <div class="flex justify-between text-xs text-slate-400">
+                                        <span>Target: Rp 30.000.000</span>
+                                        <span>38 Donatur</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-slate-50 border-t border-slate-100">
+                            <button onclick="openDonationModal('camp2')"
+                                class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                                <i data-lucide="heart" class="w-4 h-4"></i> Donasi Edukasi Sampah
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom styled SVG Interactive Map of South Tangerang Action zones -->
+        <section id="peta" class="py-16 bg-slate-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-2">Sebaran
+                        Wilayah</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Peta Zona Aksi Komunitas</h2>
+                    <p class="text-slate-600">Klik pin koordinat di bawah untuk mengetahui kondisi lingkungan dan fokus
+                        aksi kami di tiap kecamatan Tangerang Selatan.</p>
+                </div>
+
+                <div
+                    class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-100 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <!-- The Interactive Map Container -->
+                    <div
+                        class="lg:col-span-7 flex justify-center items-center bg-slate-50 rounded-2xl p-4 sm:p-8 border border-slate-200/50 relative">
+                        <svg class="w-full max-w-md h-auto" viewBox="0 0 500 400" fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <!-- Simulated Map Boundary of Tangsel -->
+                            <path
+                                d="M50 200 C80 120, 150 100, 220 120 C290 140, 320 80, 400 130 C480 180, 450 250, 420 320 C390 390, 310 380, 220 350 C130 320, 100 370, 70 320 C40 270, 20 280, 50 200 Z"
+                                fill="#E2F0D9" stroke="#A9D18E" stroke-width="4" stroke-dasharray="2 2" />
+
+                            <!-- Coastal connection line -->
+                            <path d="M400 130 Q440 90, 480 60" stroke="#90CDF4" stroke-width="6" stroke-linecap="round"
+                                stroke-dasharray="5 5" />
+                            <text x="410" y="55" fill="#2B6CB0" font-size="12" font-weight="bold">Ke Muara
+                                Pesisir</text>
+
+                            <!-- Interactive SVG Pins (Pamulang, Serpong, Ciputat) -->
+                            <!-- Pin 1: Pamulang (Waste Ed) -->
+                            <g class="cursor-pointer group" onclick="showMapPinDetail('pin1')">
+                                <circle cx="180" cy="270" r="14" fill="#319795" opacity="0.3" class="animate-ping" />
+                                <circle cx="180" cy="270" r="8" fill="#319795" />
+                                <text x="180" y="295" fill="#2D3748" font-size="11" font-weight="600"
+                                    text-anchor="middle">Pamulang</text>
+                            </g>
+
+                            <!-- Pin 2: Serpong (Waste / Community) -->
+                            <g class="cursor-pointer group" onclick="showMapPinDetail('pin2')">
+                                <circle cx="130" cy="180" r="14" fill="#319795" opacity="0.3" class="animate-ping" />
+                                <circle cx="130" cy="180" r="8" fill="#319795" />
+                                <text x="130" y="205" fill="#2D3748" font-size="11" font-weight="600"
+                                    text-anchor="middle">Serpong</text>
+                            </g>
+
+                            <!-- Pin 3: Ciputat (Waste Education Center) -->
+                            <g class="cursor-pointer group" onclick="showMapPinDetail('pin3')">
+                                <circle cx="280" cy="210" r="14" fill="#319795" opacity="0.3" class="animate-ping" />
+                                <circle cx="280" cy="210" r="8" fill="#319795" />
+                                <text x="280" y="235" fill="#2D3748" font-size="11" font-weight="600"
+                                    text-anchor="middle">Ciputat</text>
+                            </g>
+
+                            <!-- Pin 4: Pesisir Target (Mangrove Project) -->
+                            <g class="cursor-pointer group" onclick="showMapPinDetail('pin4')">
+                                <circle cx="440" cy="80" r="18" fill="#3182CE" opacity="0.3" class="animate-ping" />
+                                <circle cx="440" cy="80" r="10" fill="#3182CE" />
+                                <text x="440" y="105" fill="#1A365D" font-size="11" font-weight="bold"
+                                    text-anchor="middle">Pesisir Mangrove</text>
+                            </g>
+                        </svg>
+
+                        <!-- Map Guide Overlay -->
+                        <div
+                            class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-3 rounded-xl border border-slate-200/50 flex justify-between text-xs text-slate-500">
+                            <span class="flex items-center gap-1"><span
+                                    class="w-3 h-3 bg-teal-600 rounded-full inline-block"></span> Edukasi Sampah</span>
+                            <span class="flex items-center gap-1"><span
+                                    class="w-3 h-3 bg-blue-600 rounded-full inline-block"></span> Reboisasi
+                                Mangrove</span>
+                        </div>
+                    </div>
+
+                    <!-- Map Pin Details Panel -->
+                    <div class="lg:col-span-5 space-y-4">
+                        <div class="bg-brand-50 p-4 rounded-2xl border border-brand-100 flex items-center gap-3">
+                            <i data-lucide="info" class="text-brand-600 flex-shrink-0"></i>
+                            <span class="text-xs sm:text-sm text-brand-900">Ketuk titik koordinat bulat biru/hijau pada
+                                peta untuk menampilkan rincian proyek aksi.</span>
+                        </div>
+
+                        <div id="map-detail-card"
+                            class="bg-slate-50 p-6 rounded-2xl border border-slate-200/60 transition-all duration-300">
+                            <!-- Default State -->
+                            <div id="map-detail-default" class="text-center py-8">
+                                <i data-lucide="map-pin" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                                <h4 class="font-bold text-slate-700">Pilih Lokasi</h4>
+                                <p class="text-sm text-slate-400">Informasi aktivitas lapangan akan muncul di panel ini.
+                                </p>
+                            </div>
+
+                            <!-- Dynamic States loaded via JS -->
+                            <div id="map-detail-content" class="hidden">
+                                <div class="flex justify-between items-start mb-4">
+                                    <div>
+                                        <span id="map-loc-badge"
+                                            class="bg-teal-100 text-teal-800 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide">Penyuluhan</span>
+                                        <h4 id="map-loc-title" class="font-extrabold text-slate-900 text-lg mt-1">
+                                            Kecamatan Pamulang</h4>
+                                    </div>
+                                    <span id="map-loc-status"
+                                        class="bg-emerald-500 text-white text-[11px] font-medium px-2 py-0.5 rounded-full">Aktif</span>
+                                </div>
+                                <p id="map-loc-desc" class="text-sm text-slate-600 mb-4 leading-relaxed">...</p>
+                                <div class="grid grid-cols-2 gap-3 border-t border-slate-200 pt-4 text-xs">
+                                    <div>
+                                        <span class="text-slate-400 block">Kebutuhan Utama</span>
+                                        <strong id="map-loc-needs" class="text-slate-700 text-[13px]">...</strong>
+                                    </div>
+                                    <div>
+                                        <span class="text-slate-400 block">Penanggung Jawab</span>
+                                        <strong id="map-loc-pic" class="text-slate-700 text-[13px]">...</strong>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Waste Sorting mini-game "Pojok Edukasi" -->
+        <section id="game" class="py-16 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-10">
+                    <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-2">Belajar
+                        Seru</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900 mb-4">Pojok Edukasi: Pilah Sampah Pintar</h2>
+                    <p class="text-slate-600">Bantu pilah sampah di bawah ini dengan mengetuk kategori tempat sampah
+                        yang tepat. Pelajari jenisnya sambil bermain!</p>
+                </div>
+
+                <div
+                    class="bg-gradient-to-br from-slate-900 to-slate-950 text-white rounded-3xl p-6 sm:p-10 shadow-2xl relative max-w-3xl mx-auto">
+                    <!-- Retro synthetic sound notice -->
+                    <div class="absolute top-4 right-4 text-[10px] text-slate-500 flex items-center gap-1">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5 text-brand-500"></i> Suara Aktif (Synth API)
+                    </div>
+
+                    <!-- Game Screen -->
+                    <div
+                        class="bg-slate-950/80 rounded-2xl p-6 border border-slate-800 text-center relative min-h-[300px] flex flex-col justify-between">
+
+                        <!-- Top Bar (Score & Streak) -->
+                        <div
+                            class="flex justify-between items-center border-b border-slate-800 pb-4 text-xs sm:text-sm">
+                            <div class="flex items-center gap-2">
+                                <span class="text-slate-400">Skor:</span>
+                                <strong id="game-score" class="text-brand-400 text-lg">0</strong>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-slate-400">Target Berhasil:</span>
+                                <strong id="game-progress" class="text-yellow-400 text-lg">0/5</strong>
+                            </div>
+                        </div>
+
+                        <!-- Central Playing Area (Item to Sort) -->
+                        <div id="game-play-area" class="py-8 flex flex-col items-center justify-center flex-grow">
+                            <!-- Start Screen View -->
+                            <div id="game-start-view" class="space-y-4">
+                                <div class="bg-brand-500/10 p-4 rounded-full inline-block animate-bounce">
+                                    <i data-lucide="gamepad" class="w-12 h-12 text-brand-500"></i>
+                                </div>
+                                <h4 class="font-extrabold text-xl text-white">Siap Menguji Kecepatan & Pengetahuanmu?
+                                </h4>
+                                <p class="text-xs text-slate-400 max-w-md mx-auto">Kelompokkan benda-benda rumah tangga
+                                    ke bak Organik, Anorganik, atau B3 dengan benar untuk mendapatkan poin.</p>
+                                <button onclick="startGame()"
+                                    class="bg-brand-500 hover:bg-brand-600 text-white font-extrabold px-8 py-3 rounded-xl shadow-lg transition-all">
+                                    Mulai Game
+                                </button>
+                            </div>
+
+                            <!-- Active Sorting View -->
+                            <div id="game-active-view" class="hidden space-y-6">
+                                <span class="text-xs uppercase tracking-widest text-slate-500 block">MANAKAH KATEGORI
+                                    YANG BENAR?</span>
+                                <div id="game-item-box"
+                                    class="bg-slate-900 border-2 border-slate-700/60 py-6 px-10 rounded-2xl inline-flex flex-col items-center justify-center shadow-lg transition-all scale-100">
+                                    <span id="game-item-icon" class="text-4xl mb-2">🍎</span>
+                                    <span id="game-item-name" class="font-bold text-lg text-white">Sisa Kulit
+                                        Apel</span>
+                                </div>
+                            </div>
+
+                            <!-- Success Game-over view -->
+                            <div id="game-over-view" class="hidden space-y-4">
+                                <div class="bg-yellow-500/10 p-4 rounded-full inline-block">
+                                    <i data-lucide="trophy" class="w-12 h-12 text-yellow-500"></i>
+                                </div>
+                                <h4 class="font-extrabold text-xl text-white">Hebat! Kamu Menguasai Pemilahan Sampah!
+                                </h4>
+                                <p class="text-xs text-brand-200">Skor Akhir: <span id="game-final-score"
+                                        class="font-bold">50</span>. Pengetahuanmu siap diterapkan di kehidupan
+                                    sehari-hari.</p>
+                                <div class="flex gap-4 justify-center">
+                                    <button onclick="startGame()"
+                                        class="bg-slate-800 hover:bg-slate-700 text-white font-bold px-6 py-2.5 rounded-xl transition-all">
+                                        Main Lagi
+                                    </button>
+                                    <a href="#relawan"
+                                        class="bg-brand-500 hover:bg-brand-600 text-white font-bold px-6 py-2.5 rounded-xl transition-all">
+                                        Daftar Relawan
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Bins Click Actions -->
+                        <div id="game-bins-row" class="grid grid-cols-3 gap-3 pt-4 border-t border-slate-800 hidden">
+                            <button onclick="submitBinChoice('organik')"
+                                class="bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 p-3 sm:p-4 rounded-xl text-center transition-all group active:scale-95">
+                                <span
+                                    class="text-2xl sm:text-3xl block group-hover:scale-110 transition-transform">🥬</span>
+                                <span
+                                    class="text-[10px] sm:text-xs font-bold text-emerald-400 block mt-1 uppercase tracking-wider">Organik</span>
+                            </button>
+                            <button onclick="submitBinChoice('anorganik')"
+                                class="bg-blue-950 hover:bg-blue-900 border border-blue-800 p-3 sm:p-4 rounded-xl text-center transition-all group active:scale-95">
+                                <span
+                                    class="text-2xl sm:text-3xl block group-hover:scale-110 transition-transform">🍼</span>
+                                <span
+                                    class="text-[10px] sm:text-xs font-bold text-blue-400 block mt-1 uppercase tracking-wider font-semibold">Anorganik</span>
+                            </button>
+                            <button onclick="submitBinChoice('b3')"
+                                class="bg-red-950 hover:bg-red-900 border border-red-800 p-3 sm:p-4 rounded-xl text-center transition-all group active:scale-95">
+                                <span
+                                    class="text-2xl sm:text-3xl block group-hover:scale-110 transition-transform">🔋</span>
+                                <span
+                                    class="text-[10px] sm:text-xs font-bold text-red-400 block mt-1 uppercase tracking-wider">B3</span>
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <div class="mt-4 flex flex-col sm:flex-row justify-between text-xs text-slate-400 gap-2 px-2">
+                        <span><strong>Organik:</strong> Dapat membusuk secara alami.</span>
+                        <span><strong>Anorganik:</strong> Dapat didaur ulang kembali.</span>
+                        <span><strong>B3:</strong> Bahan Berbahaya & Beracun.</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent/Top Donors Leaderboard list dynamically updated -->
+        <section class="py-16 bg-slate-50 border-t border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+
+                    <!-- Community Updates Column -->
+                    <div class="lg:col-span-7">
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-2">Kabar
+                            Aksi</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Warta Terbaru Pemuda</h2>
+
+                        <div class="space-y-6">
+                            <!-- Article 1 -->
+                            <div
+                                class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col sm:flex-row gap-4">
+                                <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=300"
+                                    onerror="this.src='https://placehold.co/200x150/047857/ffffff?text=Penanaman'"
+                                    alt="planting" class="w-full sm:w-32 h-24 object-cover rounded-xl flex-shrink-0">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">20 Mei 2026 -
+                                        Penanaman</span>
+                                    <h4 class="font-bold text-slate-950 hover:text-brand-500 transition-colors">Telah
+                                        Tertanam 500 Bibit Baru di Pantai Tangerang</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">Kolaborasi bersama karang taruna
+                                        setempat sukses menanam bibit mangrove tipe rhizophora guna mengurangi abrasi
+                                        air pasang.</p>
+                                </div>
+                            </div>
+
+                            <!-- Article 2 -->
+                            <div
+                                class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm flex flex-col sm:flex-row gap-4">
+                                <img src="https://images.unsplash.com/photo-1530587191325-3db32d826c18?auto=format&fit=crop&q=80&w=300"
+                                    onerror="this.src='https://placehold.co/200x150/047857/ffffff?text=Penyuluhan'"
+                                    alt="education" class="w-full sm:w-32 h-24 object-cover rounded-xl flex-shrink-0">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase">12 Mei 2026 -
+                                        Edukasi</span>
+                                    <h4 class="font-bold text-slate-950 hover:text-brand-500 transition-colors">Warga
+                                        Pamulang Mulai Memilah Sampah Plastik Rumah Tangga</h4>
+                                    <p class="text-xs text-slate-500 leading-relaxed">Sebanyak 40 paket tong sampah
+                                        pilah dibagikan beriringan dengan pengenalan pengelolaan sampah organik berbasis
+                                        komposer.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Leaderboard Column -->
+                    <div class="lg:col-span-5">
+                        <span class="text-xs font-bold text-brand-600 uppercase tracking-widest block mb-2">Transparansi
+                            Dana</span>
+                        <h2 class="text-3xl font-extrabold text-slate-900 mb-6">Pahlawan Hijau Terkini</h2>
+
+                        <div class="bg-white rounded-3xl p-6 border border-slate-100 shadow-lg">
+                            <h4
+                                class="font-bold text-slate-900 text-sm border-b pb-3 mb-4 flex justify-between items-center">
+                                <span>Nama Pahlawan</span>
+                                <span class="text-brand-600 font-semibold">Total Donasi</span>
+                            </h4>
+                            <div id="leaderboard-list"
+                                class="space-y-4 max-h-[300px] overflow-y-auto pr-1 custom-scrollbar">
+                                <!-- Dynamic items inject through JS -->
+                            </div>
+                            <div
+                                class="mt-4 text-center text-xs text-slate-400 bg-slate-50 py-2.5 rounded-xl border border-dashed">
+                                Nama Anda juga bisa tercatat di atas saat donasi.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive Volunteer Application Form -->
+        <section id="relawan" class="py-16 bg-gradient-to-br from-emerald-550 to-brand-900 text-slate-900 relative">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-2xl border border-slate-100">
+                    <div class="text-center max-w-lg mx-auto mb-8">
+                        <div class="bg-brand-50 text-brand-500 p-3 rounded-full inline-block mb-3">
+                            <i data-lucide="hand" class="w-8 h-8"></i>
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Gabung Jadi Relawan Pemuda</h2>
+                        <p class="text-sm text-slate-500 mt-2">Daftarkan dirimu untuk terjun langsung dalam aksi
+                            penyuluhan sampah atau penanaman pohon di lapangan!</p>
+                    </div>
+
+                    <form id="volunteer-form" onsubmit="submitVolunteerForm(event)" class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nama
+                                    Lengkap</label>
+                                <input type="text" id="v-name" required placeholder="Contoh: Budi Santoso"
+                                    class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white px-4 py-3 rounded-xl text-slate-900 text-sm outline-none transition-all">
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nomor
+                                    WhatsApp</label>
+                                <input type="tel" id="v-phone" required placeholder="Contoh: 081234567xxx"
+                                    class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white px-4 py-3 rounded-xl text-slate-900 text-sm outline-none transition-all">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Kecamatan
+                                    Domisili (Tangsel)</label>
+                                <select id="v-subdistrict"
+                                    class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white px-4 py-3 rounded-xl text-slate-900 text-sm outline-none transition-all">
+                                    <option>Pamulang</option>
+                                    <option>Ciputat</option>
+                                    <option>Ciputat Timur</option>
+                                    <option>Serpong</option>
+                                    <option>Serpong Utara</option>
+                                    <option>Pondok Aren</option>
+                                    <option>Setu</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label
+                                    class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Fokus
+                                    Aksi Pilihan</label>
+                                <select id="v-focus"
+                                    class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white px-4 py-3 rounded-xl text-slate-900 text-sm outline-none transition-all">
+                                    <option value="mangrove">Penanaman Mangrove Pesisir</option>
+                                    <option value="sampah">Penyuluhan & Pengelolaan Sampah</option>
+                                    <option value="keduanya">Kedua Bidang di Atas</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Mengapa
+                                Anda Tertarik Bergabung?</label>
+                            <textarea id="v-reason" required rows="3" placeholder="Sebutkan motivasi singkat Anda..."
+                                class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white px-4 py-3 rounded-xl text-slate-900 text-sm outline-none transition-all"></textarea>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <input type="checkbox" id="v-agree" required class="mt-1 accent-brand-500">
+                            <label for="v-agree" class="text-xs text-slate-500 leading-normal">Saya menyatakan bersedia
+                                berpartisipasi sukarela dalam kegiatan lingkungan Aksi Hijau secara luring di akhir
+                                pekan.</label>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-brand-500 hover:bg-brand-600 text-white font-extrabold py-4 rounded-xl shadow-lg shadow-brand-500/10 transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-5 h-5"></i> Kirim Formulir Pendaftaran
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 pt-16 pb-8 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+
+                <!-- Logo brand -->
+                <div class="space-y-4">
+                    <a href="#" class="flex items-center gap-2">
+                        <div class="bg-brand-500 text-white p-2 rounded-xl">
+                            <i data-lucide="leaf" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-lg font-bold text-white">Aksi <span class="text-brand-500">Hijau</span></span>
+                    </a>
+                    <p class="text-xs leading-relaxed">Gerakan kolektif generasi muda Tangerang Selatan yang berkomitmen
+                        melestarikan wilayah pesisir dan memfasilitasi sanitasi mandiri warga.</p>
+                </div>
+
+                <!-- Fast Menu -->
+                <div>
+                    <h5 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Navigasi</h5>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#tentang" class="hover:text-brand-400 transition-colors">Tentang Kami</a></li>
+                        <li><a href="#kalkulator" class="hover:text-brand-400 transition-colors">Kalkulator Dampak</a>
+                        </li>
+                        <li><a href="#donasi" class="hover:text-brand-400 transition-colors">Proyek Pilihan</a></li>
+                        <li><a href="#peta" class="hover:text-brand-400 transition-colors">Peta Sebaran</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak -->
+                <div>
+                    <h5 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Sekretariat</h5>
+                    <p class="text-xs leading-relaxed mb-2">Kecamatan Pamulang, Kota Tangerang Selatan, Banten,
+                        Indonesia.</p>
+                    <p class="text-xs">Email: <span class="text-slate-200">aksihijau.tangsel@gmail.com</span></p>
+                </div>
+
+                <!-- Socials -->
+                <div>
+                    <h5 class="font-bold text-white text-sm uppercase tracking-wider mb-4">Ikuti Kami</h5>
+                    <div class="flex gap-3">
+                        <a href="#" class="bg-slate-800 hover:bg-brand-500 text-white p-2 rounded-xl transition-all"><i
+                                data-lucide="instagram" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-slate-800 hover:bg-brand-500 text-white p-2 rounded-xl transition-all"><i
+                                data-lucide="facebook" class="w-5 h-5"></i></a>
+                        <a href="#" class="bg-slate-800 hover:bg-brand-500 text-white p-2 rounded-xl transition-all"><i
+                                data-lucide="twitter" class="w-5 h-5"></i></a>
+                    </div>
+                </div>
+
+            </div>
+            <div
+                class="border-t border-slate-800 pt-8 text-center text-xs flex flex-col sm:flex-row justify-between items-center gap-4">
+                <span>&copy; 2026 Aksi Hijau Tangerang Selatan. Seluruh hak cipta dilindungi.</span>
+                <span>Didesain & Dikembangkan secara Mandiri oleh Pemuda Tangsel</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Interactive Simulated Crowdfunding payment gateway modal dialog -->
+    <div id="donation-modal"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden transition-all duration-300">
+        <div
+            class="bg-white rounded-3xl w-full max-w-lg overflow-hidden shadow-2xl relative border border-slate-100 flex flex-col max-h-[90vh]">
+
+            <!-- Header Modal -->
+            <div class="bg-gradient-to-r from-brand-900 to-teal-950 text-white p-6 relative">
+                <button onclick="closeDonationModal()"
+                    class="absolute top-4 right-4 text-emerald-100 hover:text-white bg-white/10 p-1.5 rounded-lg transition-all focus:outline-none">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span
+                    class="text-[10px] font-bold tracking-widest uppercase bg-brand-500 text-white px-2.5 py-1 rounded-md">Simulasi
+                    Donasi Digital</span>
+                <h4 id="modal-campaign-title" class="font-extrabold text-lg mt-2 leading-snug">Nama Proyek Pilihan</h4>
+            </div>
+
+            <!-- Scrollable Body content -->
+            <div class="p-6 overflow-y-auto custom-scrollbar flex-grow space-y-6">
+                <!-- Select nominal presets -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Pilih Nominal
+                        Donasi</label>
+                    <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                        <button onclick="presetModalAmount(25000)"
+                            class="preset-btn bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-500 text-slate-700 font-bold py-2.5 rounded-xl transition-all text-xs sm:text-sm">Rp
+                            25.000</button>
+                        <button onclick="presetModalAmount(50000)"
+                            class="preset-btn bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-500 text-slate-700 font-bold py-2.5 rounded-xl transition-all text-xs sm:text-sm">Rp
+                            50.000</button>
+                        <button onclick="presetModalAmount(100000)"
+                            class="preset-btn bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-500 text-slate-700 font-bold py-2.5 rounded-xl transition-all text-xs sm:text-sm">Rp
+                            100.000</button>
+                        <button onclick="presetModalAmount(250000)"
+                            class="preset-btn bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-500 text-slate-700 font-bold py-2.5 rounded-xl transition-all text-xs sm:text-sm">Rp
+                            250.000</button>
+                        <button onclick="presetModalAmount(500000)"
+                            class="preset-btn bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-500 text-slate-700 font-bold py-2.5 rounded-xl transition-all text-xs sm:text-sm">Rp
+                            500.000</button>
+                        <button onclick="presetModalAmount(1000000)"
+                            class="preset-btn bg-slate-50 hover:bg-brand-50 border border-slate-200 hover:border-brand-500 text-slate-700 font-bold py-2.5 rounded-xl transition-all text-xs sm:text-sm">Rp
+                            1.000.000</button>
+                    </div>
+                </div>
+
+                <!-- Manual amount input -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Atau Masukkan
+                        Nominal Lain</label>
+                    <div class="relative">
+                        <span
+                            class="absolute left-4 top-1/2 -translate-y-1/2 font-bold text-slate-400 text-sm">Rp</span>
+                        <input type="number" id="modal-amount-input" value="100000" min="10000"
+                            placeholder="Minimal Rp 10.000"
+                            class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white pl-10 pr-4 py-3 rounded-xl text-slate-900 text-sm font-bold outline-none transition-all">
+                    </div>
+                </div>
+
+                <!-- Donor data -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nama
+                            Pahlawan (Boleh Anonim)</label>
+                        <input type="text" id="modal-donor-name" placeholder="Nama Anda"
+                            class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white px-4 py-2.5 rounded-xl text-slate-950 text-xs outline-none transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Nomor
+                            WhatsApp / Email</label>
+                        <input type="text" id="modal-donor-contact" placeholder="Untuk Laporan Pertanggungjawaban"
+                            class="w-full bg-slate-50 border border-slate-200 focus:border-brand-500 focus:bg-white px-4 py-2.5 rounded-xl text-slate-950 text-xs outline-none transition-all">
+                    </div>
+                </div>
+
+                <!-- Select Payment Method -->
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">Metode
+                        Pembayaran</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="selectPaymentMethod('qris')"
+                            class="payment-btn border-2 border-slate-200 hover:border-brand-500 bg-white p-3 rounded-xl flex items-center justify-between text-left group transition-all">
+                            <div>
+                                <strong class="text-xs text-slate-900 block">QRIS / e-Wallet</strong>
+                                <span class="text-[10px] text-slate-400">Gopay, OVO, ShopeePay</span>
+                            </div>
+                            <span
+                                class="w-4 h-4 rounded-full border border-slate-300 group-hover:border-brand-500 flex items-center justify-center p-0.5"><span
+                                    class="w-full h-full bg-transparent rounded-full select-indicator"></span></span>
+                        </button>
+                        <button onclick="selectPaymentMethod('tf')"
+                            class="payment-btn border-2 border-slate-200 hover:border-brand-500 bg-white p-3 rounded-xl flex items-center justify-between text-left group transition-all">
+                            <div>
+                                <strong class="text-xs text-slate-900 block">Bank Transfer</strong>
+                                <span class="text-[10px] text-slate-400">BCA, Mandiri, BNI, BRI</span>
+                            </div>
+                            <span
+                                class="w-4 h-4 rounded-full border border-slate-300 group-hover:border-brand-500 flex items-center justify-center p-0.5"><span
+                                    class="w-full h-full bg-transparent rounded-full select-indicator"></span></span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payment Simulator Action screen -->
+                <div id="payment-simulation-area"
+                    class="hidden bg-slate-50 border border-slate-200 p-4 rounded-2xl flex flex-col items-center justify-center text-center">
+                    <!-- Dynamic QRIS Placeholder -->
+                    <div id="qris-box" class="hidden space-y-3">
+                        <span
+                            class="text-[11px] text-brand-700 bg-brand-50 px-2.5 py-1 rounded-md font-bold uppercase tracking-wider">Simulasi
+                            Kode QR</span>
+                        <!-- Custom styled mock QR -->
+                        <div class="bg-white p-3 rounded-2xl border border-slate-200 inline-block">
+                            <img src="https://placehold.co/200x200/ffffff/000000?text=QRIS+AKSI+HIJAU" alt="QRIS Mock"
+                                class="w-40 h-40">
+                        </div>
+                        <p class="text-xs text-slate-500">Pindai kode QR simulated di atas untuk memproses donasi.</p>
+                    </div>
+
+                    <!-- Bank Transfer Box -->
+                    <div id="bank-box" class="hidden space-y-2">
+                        <span
+                            class="text-[11px] text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md font-bold uppercase tracking-wider">Rekening
+                            Virtual Mandiri</span>
+                        <div
+                            class="bg-white px-5 py-3 rounded-xl border border-slate-200 inline-block font-mono text-lg font-bold text-slate-800 tracking-wider">
+                            8801 8234 5678 9012
+                        </div>
+                        <p class="text-xs text-slate-500">Selesaikan transfer simulated dengan menyalin nomor virtual
+                            account di atas.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Footer Action Button inside Modal -->
+            <div class="p-6 bg-slate-50 border-t border-slate-100 flex flex-col sm:flex-row gap-3">
+                <button onclick="closeDonationModal()"
+                    class="w-full sm:w-1/3 border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold py-3 rounded-xl transition-all text-xs sm:text-sm">
+                    Batal
+                </button>
+                <button onclick="processSimulatedPayment()"
+                    class="w-full sm:w-2/3 bg-brand-500 hover:bg-brand-600 text-white font-extrabold py-3 rounded-xl transition-all shadow-md flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> Konfirmasi Bayar (Simulasi)
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- Donation Success Modal receipt panel -->
+    <div id="success-modal"
+        class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div
+            class="bg-white rounded-3xl w-full max-w-md overflow-hidden shadow-2xl relative border border-slate-100 p-6 sm:p-8 text-center space-y-4">
+            <div class="bg-emerald-100 text-brand-600 p-4 rounded-full inline-block animate-bounce">
+                <i data-lucide="check-circle" class="w-12 h-12"></i>
+            </div>
+
+            <h3 class="font-extrabold text-2xl text-slate-900">Donasi Anda Sukses Diterima!</h3>
+            <p class="text-xs sm:text-sm text-slate-500">Terima kasih atas kepedulian Anda. Kontribusi ini akan langsung
+                kami alokasikan untuk melengkapi bekal aksi pemuda.</p>
+
+            <!-- Mini Receipt Panel -->
+            <div class="bg-slate-50 p-4 rounded-2xl text-left border border-slate-200/60 text-xs space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Pahlawan Hijau:</span>
+                    <strong id="receipt-donor" class="text-slate-800">Nama Donor</strong>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Program Didukung:</span>
+                    <strong id="receipt-camp" class="text-slate-800">Nama Kampanye</strong>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">Jumlah Dana:</span>
+                    <strong id="receipt-amount" class="text-brand-600 text-sm">Rp 100.000</strong>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-slate-400">ID Transaksi:</span>
+                    <span id="receipt-tx" class="font-mono text-[10px] text-slate-500">TX-912830129</span>
+                </div>
+            </div>
+
+            <button onclick="closeSuccessModal()"
+                class="w-full bg-brand-500 hover:bg-brand-600 text-white font-bold py-3.5 rounded-xl shadow-lg transition-all">
+                Selesai & Tutup
+            </button>
+        </div>
+    </div>
+
+
+    <!-- Core Application Logic: States, interactions, local storage simulation, Mini Game engine -->
+    <script>
+        // Dynamic crowdfunding database state
+        const appState = {
+            totalDana: 42500000,
+            mangroveCount: 2150,
+            volunteerCount: 184,
+            edukasiCount: 840,
+
+            campaigns: {
+                camp1: {
+                    id: 'camp1',
+                    title: 'Reboisasi Mangrove Pesisir & Konservasi Sabuk Hijau',
+                    raised: 28500000,
+                    target: 50000000,
+                    donors: 72
+                },
+                camp2: {
+                    id: 'camp2',
+                    title: 'Penyuluhan & Pengadaan Tong Sampah Pilah RT/RW',
+                    raised: 14000000,
+                    target: 30000000,
+                    donors: 38
+                }
+            },
+
+            recentDonors: [
+                { name: 'Ahmad Fauzi', amount: 500000, program: 'Reboisasi Mangrove', timestamp: '5 menit lalu' },
+                { name: 'Siti Rahma', amount: 150000, program: 'Edukasi Sampah', timestamp: '20 menit lalu' },
+                { name: 'Diana Lestari', amount: 1000000, program: 'Reboisasi Mangrove', timestamp: '1 jam lalu' },
+                { name: 'Bayu Wardana', amount: 50000, program: 'Edukasi Sampah', timestamp: '3 jam lalu' },
+                { name: 'Fadel Rasyid', amount: 250000, program: 'Reboisasi Mangrove', timestamp: '5 jam lalu' }
+            ],
+
+            activeCampaignDonationId: null,
+            selectedPaymentMethod: null,
+            modalAmount: 100000
+        };
+
+        // Custom Map pins details store
+        const mapPinsInfo = {
+            pin1: {
+                title: 'Kecamatan Pamulang',
+                badge: 'Penyuluhan Sampah',
+                status: 'Aktif',
+                desc: 'Fokus edukasi mandiri memilah sampah sisa pangan dari tingkat keluarga serta pendistribusian 80 set komposter organik.',
+                needs: 'Tong komposter plastik & bahan starter EM4',
+                pic: 'Irfan Pratama (Korlap Pamulang)'
+            },
+            pin2: {
+                title: 'Kecamatan Serpong',
+                badge: 'Bank Sampah Pemuda',
+                status: 'Selesai Tahap 1',
+                desc: 'Pendampingan pengelolaan residu non-organik bernilai ekonomis guna menjamin keberlanjutan roda pendanaan warga.',
+                needs: 'Timbangan gantung digital & log-book',
+                pic: 'Siti Nurhaliza (Korlap Serpong)'
+            },
+            pin3: {
+                title: 'Kecamatan Ciputat',
+                badge: 'Edukasi Terpadu',
+                status: 'Persiapan',
+                desc: 'Menyelenggarakan lokakarya daur ulang kertas sisa sekolah dan pembuatan eco-enzyme bersama komunitas ibu rumah tangga.',
+                needs: 'Peralatan blender besar & wadah tong fermentasi',
+                pic: 'Aditya Nugraha (Korlap Ciputat)'
+            },
+            pin4: {
+                title: 'Pesisir Mangrove Target',
+                badge: 'Rehabilitasi Alam',
+                status: 'Aktif',
+                desc: 'Penanaman bibit mangrove jenis Bakau (Rhizophora) secara periodik setiap bulan guna meredam laju abrasi pantai terdekat.',
+                needs: 'Bibit mangrove & bambu pancang pelindung',
+                pic: 'Rendi Saputra (Korlap Pesisir)'
+            }
+        };
+
+        // Synthetic retro game sounds using Web Audio API (to avoid external resource dependency)
+        let audioCtx;
+        function playSynthSound(freq, type, duration) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + duration);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                console.log('Audio Context error, sounds are optional: ', e);
+            }
+        }
+
+        // On Document Load
+        window.addEventListener('DOMContentLoaded', () => {
+            // Replace lucide icons
+            lucide.createIcons();
+
+            // Render Initial Dynamic Data
+            renderLeaderboard();
+            updateTotalStatsDisplays();
+
+            // Set initial state for map detail card (show default Pamulang)
+            showMapPinDetail('pin1');
+
+            // Custom impact calculator initial tick
+            handleImpactSlider(250000);
+        });
+
+        // Toggle Responsive Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const iconHam = document.getElementById('menu-icon-hamburger');
+            const iconClose = document.getElementById('menu-icon-close');
+
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                iconHam.classList.add('hidden');
+                iconClose.classList.remove('hidden');
+            } else {
+                menu.classList.add('hidden');
+                iconHam.classList.remove('hidden');
+                iconClose.classList.add('hidden');
+            }
+        }
+
+        // Elegant toast alert to replace browser default alerts
+        function showToast(message, type = 'success') {
+            const toastContainer = document.getElementById('toast-container');
+
+            const toast = document.createElement('div');
+            toast.className = `flex items-center gap-3 p-4 rounded-xl shadow-xl text-white pointer-events-auto transform translate-x-12 opacity-0 transition-all duration-300 ${type === 'success' ? 'bg-brand-600' : type === 'error' ? 'bg-rose-600' : 'bg-slate-800'
+                }`;
+
+            const icon = type === 'success' ? 'check-circle' : type === 'error' ? 'alert-triangle' : 'info';
+            toast.innerHTML = `
+                <i data-lucide="${icon}" class="w-5 h-5 flex-shrink-0"></i>
+                <span class="text-xs sm:text-sm font-semibold">${message}</span>
+            `;
+
+            toastContainer.appendChild(toast);
+            lucide.createIcons({ attrs: { class: 'w-5 h-5 flex-shrink-0' } });
+
+            // Trigger animation frame
+            setTimeout(() => {
+                toast.classList.remove('translate-x-12', 'opacity-0');
+            }, 50);
+
+            // Remove toast after duration
+            setTimeout(() => {
+                toast.classList.add('translate-x-12', 'opacity-0');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 3500);
+        }
+
+        // Calculate dynamic values for environmental impact calculator
+        function handleImpactSlider(val) {
+            const label = document.getElementById('calc-amount-label');
+            label.innerText = `Rp ${parseInt(val).toLocaleString('id-ID')}`;
+
+            // 1 Mangrove tree = Rp 15,000
+            const mangroves = Math.floor(val / 15000);
+            // 1 waste Sorting bin set = Rp 50,000
+            const bins = Math.floor(val / 50000);
+            // 1 family education session value ratio = Rp 25,000
+            const edu = Math.floor(val / 25000);
+
+            document.getElementById('impact-mangrove').innerText = `${mangroves} Pohon`;
+            document.getElementById('impact-bins').innerText = `${bins} Paket`;
+            document.getElementById('impact-education').innerText = `${edu} Keluarga`;
+
+            appState.modalAmount = parseInt(val);
+        }
+
+        // Bridge slider action directly to donation modal trigger
+        function donateFromSlider() {
+            // Pick campaign 1 (Mangrove) as default option when using general slider
+            openDonationModal('camp1');
+            // Populate the input with slider amount
+            const input = document.getElementById('modal-amount-input');
+            if (input) {
+                input.value = appState.modalAmount;
+            }
+        }
+
+        // Open donation checkout modal
+        function openDonationModal(campaignId) {
+            appState.activeCampaignDonationId = campaignId;
+            const campaignObj = appState.campaigns[campaignId];
+
+            document.getElementById('modal-campaign-title').innerText = campaignObj.title;
+
+            // Reset modal presets and inputs
+            document.getElementById('modal-amount-input').value = appState.modalAmount || 100000;
+            document.getElementById('modal-donor-name').value = '';
+            document.getElementById('modal-donor-contact').value = '';
+
+            // Reset selected payment method visual indicators
+            selectPaymentMethod('qris');
+
+            const modal = document.getElementById('donation-modal');
+            modal.classList.remove('hidden');
+        }
+
+        function closeDonationModal() {
+            document.getElementById('donation-modal').classList.add('hidden');
+        }
+
+        // Set quick select presets
+        function presetModalAmount(val) {
+            document.getElementById('modal-amount-input').value = val;
+            appState.modalAmount = val;
+
+            // Visual feedback toggle
+            const btns = document.querySelectorAll('.preset-btn');
+            btns.forEach(btn => {
+                if (btn.innerText.includes(val.toLocaleString('id-ID'))) {
+                    btn.classList.add('bg-brand-50', 'border-brand-500', 'text-brand-700');
+                    btn.classList.remove('bg-slate-50', 'border-slate-200', 'text-slate-700');
+                } else {
+                    btn.classList.remove('bg-brand-50', 'border-brand-500', 'text-brand-700');
+                    btn.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-700');
+                }
+            });
+        }
+
+        // Toggle payment screen simulation
+        function selectPaymentMethod(method) {
+            appState.selectedPaymentMethod = method;
+            const btns = document.querySelectorAll('.payment-btn');
+            const indicators = document.querySelectorAll('.select-indicator');
+
+            // Reset indicators
+            indicators.forEach(ind => ind.classList.add('bg-transparent'));
+            indicators.forEach(ind => ind.classList.remove('bg-brand-500'));
+
+            const qrisBox = document.getElementById('qris-box');
+            const bankBox = document.getElementById('bank-box');
+            const simArea = document.getElementById('payment-simulation-area');
+
+            simArea.classList.remove('hidden');
+
+            if (method === 'qris') {
+                btns[0].classList.add('border-brand-500', 'bg-brand-50/20');
+                btns[1].classList.remove('border-brand-500', 'bg-brand-50/20');
+                indicators[0].classList.remove('bg-transparent');
+                indicators[0].classList.add('bg-brand-500');
+
+                qrisBox.classList.remove('hidden');
+                bankBox.classList.add('hidden');
+            } else {
+                btns[1].classList.add('border-brand-500', 'bg-brand-50/20');
+                btns[0].classList.remove('border-brand-500', 'bg-brand-50/20');
+                indicators[1].classList.remove('bg-transparent');
+                indicators[1].classList.add('bg-brand-500');
+
+                bankBox.classList.remove('hidden');
+                qrisBox.classList.add('hidden');
+            }
+        }
+
+        // Simulating the payment completion, generating the success modal ticket
+        function processSimulatedPayment() {
+            const amountInput = parseInt(document.getElementById('modal-amount-input').value);
+            const rawName = document.getElementById('modal-donor-name').value.trim();
+            const donorName = rawName !== '' ? rawName : 'Pahlawan Anonim';
+            const contact = document.getElementById('modal-donor-contact').value.trim();
+
+            if (isNaN(amountInput) || amountInput < 10000) {
+                showToast('Mohon masukkan nominal donasi valid (minimal Rp 10.000).', 'error');
+                return;
+            }
+
+            // Mock State Update
+            const campId = appState.activeCampaignDonationId;
+            appState.campaigns[campId].raised += amountInput;
+            appState.campaigns[campId].donors += 1;
+
+            // Global aggregates
+            appState.totalDana += amountInput;
+            // Scale ecological metrics slightly
+            if (campId === 'camp1') {
+                appState.mangroveCount += Math.max(1, Math.floor(amountInput / 15000));
+            } else {
+                appState.edukasiCount += Math.max(1, Math.floor(amountInput / 30000));
+            }
+
+            // Register new leader record
+            const newRecord = {
+                name: donorName,
+                amount: amountInput,
+                program: campId === 'camp1' ? 'Reboisasi Mangrove' : 'Edukasi Sampah',
+                timestamp: 'Baru saja'
+            };
+            appState.recentDonors.unshift(newRecord);
+
+            // Re-render visuals
+            renderLeaderboard();
+            updateTotalStatsDisplays();
+            updateIndividualCampaignCards();
+
+            // Generate success Receipt values
+            document.getElementById('receipt-donor').innerText = donorName;
+            document.getElementById('receipt-camp').innerText = appState.campaigns[campId].title;
+            document.getElementById('receipt-amount').innerText = `Rp ${amountInput.toLocaleString('id-ID')}`;
+            document.getElementById('receipt-tx').innerText = `TX-${Math.floor(Math.random() * 899999999) + 100000000}`;
+
+            // Audio Chime
+            playSynthSound(523.25, 'sine', 0.15); // C5
+            setTimeout(() => playSynthSound(659.25, 'sine', 0.3), 100); // E5
+
+            // Interface shift
+            closeDonationModal();
+            document.getElementById('success-modal').classList.remove('hidden');
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+            showToast('Terima kasih banyak atas partisipasi aksi nyata Anda!', 'success');
+        }
+
+        // Render top/recent donor lists
+        function renderLeaderboard() {
+            const list = document.getElementById('leaderboard-list');
+            list.innerHTML = '';
+
+            appState.recentDonors.forEach((donor, idx) => {
+                const element = document.createElement('div');
+                element.className = "flex justify-between items-center py-2.5 border-b border-slate-100 last:border-0 hover:bg-slate-50 rounded-lg px-2 transition-all duration-200";
+                element.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-xs">
+                            ${donor.name.charAt(0)}
+                        </div>
+                        <div>
+                            <strong class="text-xs sm:text-sm text-slate-800 block">${donor.name}</strong>
+                            <span class="text-[10px] text-slate-400 block">${donor.program} &bull; ${donor.timestamp}</span>
+                        </div>
+                    </div>
+                    <span class="text-xs sm:text-sm font-bold text-brand-600">Rp ${donor.amount.toLocaleString('id-ID')}</span>
+                `;
+                list.appendChild(element);
+            });
+        }
+
+        // Synchronize Global Stat Dashboard Numbers
+        function updateTotalStatsDisplays() {
+            document.getElementById('hero-total-dana').innerText = `Rp ${appState.totalDana.toLocaleString('id-ID')}`;
+            document.getElementById('hero-total-mangrove').innerText = `${appState.mangroveCount} Pohon`;
+            document.getElementById('hero-total-edukasi').innerText = `${appState.edukasiCount} KK`;
+            document.getElementById('hero-total-relawan').innerText = `${appState.volunteerCount} Pemuda`;
+        }
+
+        // Sync individual cards progress labels
+        function updateIndividualCampaignCards() {
+            const camp1 = appState.campaigns.camp1;
+            const camp2 = appState.campaigns.camp2;
+
+            // Camp 1
+            const pct1 = Math.min(100, Math.round((camp1.raised / camp1.target) * 100));
+            document.getElementById('camp1-raised-label').innerText = `Rp ${camp1.raised.toLocaleString('id-ID')}`;
+            document.getElementById('camp1-pct-label').innerText = `${pct1}%`;
+            document.getElementById('camp1-progressbar').style.width = `${pct1}%`;
+
+            // Camp 2
+            const pct2 = Math.min(100, Math.round((camp2.raised / camp2.target) * 100));
+            document.getElementById('camp2-raised-label').innerText = `Rp ${camp2.raised.toLocaleString('id-ID')}`;
+            document.getElementById('camp2-pct-label').innerText = `${pct2}%`;
+            document.getElementById('camp2-progressbar').style.width = `${pct2}%`;
+        }
+
+        // Interactive map detail render handler
+        function showMapPinDetail(pinId) {
+            const pinInfo = mapPinsInfo[pinId];
+            if (!pinInfo) return;
+
+            document.getElementById('map-detail-default').classList.add('hidden');
+
+            const detailContent = document.getElementById('map-detail-content');
+            detailContent.classList.remove('hidden');
+
+            const badge = document.getElementById('map-loc-badge');
+            badge.innerText = pinInfo.badge;
+
+            // Adjust coloring based on program type
+            if (pinInfo.badge.includes('Rehabilitasi')) {
+                badge.className = "bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide";
+            } else {
+                badge.className = "bg-teal-100 text-teal-800 text-[10px] font-bold px-2 py-1 rounded-md uppercase tracking-wide";
+            }
+
+            document.getElementById('map-loc-title').innerText = pinInfo.title;
+            document.getElementById('map-loc-status').innerText = pinInfo.status;
+            document.getElementById('map-loc-desc').innerText = pinInfo.desc;
+            document.getElementById('map-loc-needs').innerText = pinInfo.needs;
+            document.getElementById('map-loc-pic').innerText = pinInfo.pic;
+
+            // Soft click sound feedback
+            playSynthSound(440, 'triangle', 0.1);
+        }
+
+        // Game Engine Database & Mechanics
+        const wasteDatabase = [
+            { name: 'Sisa Kulit Apel', category: 'organik', icon: '🍎' },
+            { name: 'Botol Air Mineral Plastik', category: 'anorganik', icon: '🍼' },
+            { name: 'Baterai Bekas Jam Dinding', category: 'b3', icon: '🔋' },
+            { name: 'Sisa Sayur Sawi Dapur', category: 'organik', icon: '🥬' },
+            { name: 'Kaleng Minuman Bersoda', category: 'anorganik', icon: '🥤' },
+            { name: 'Lampu Neon Rusak', category: 'b3', icon: '💡' },
+            { name: 'Daun Kering Halaman', category: 'organik', icon: '🍂' },
+            { name: 'Kardus Bekas Paket online', category: 'anorganik', icon: '📦' },
+            { name: 'Cairan Pembersih Lantai', category: 'b3', icon: '🧪' }
+        ];
+
+        let gameScore = 0;
+        let gameProgress = 0; // Number of items handled
+        const maxGameItems = 5;
+        let currentItem = null;
+
+        function startGame() {
+            gameScore = 0;
+            gameProgress = 0;
+
+            document.getElementById('game-score').innerText = '0';
+            document.getElementById('game-progress').innerText = `0/${maxGameItems}`;
+
+            document.getElementById('game-start-view').classList.add('hidden');
+            document.getElementById('game-over-view').classList.add('hidden');
+            document.getElementById('game-active-view').classList.remove('hidden');
+            document.getElementById('game-bins-row').classList.remove('hidden');
+
+            playSynthSound(587.33, 'triangle', 0.15); // D5
+            nextGameRound();
+        }
+
+        function nextGameRound() {
+            if (gameProgress >= maxGameItems) {
+                endGame();
+                return;
+            }
+
+            // Pick random waste item
+            const randomIndex = Math.floor(Math.random() * wasteDatabase.length);
+            currentItem = wasteDatabase[randomIndex];
+
+            // Render on card box
+            document.getElementById('game-item-icon').innerText = currentItem.icon;
+            document.getElementById('game-item-name').innerText = currentItem.name;
+
+            // Visual dynamic scale popup effect
+            const box = document.getElementById('game-item-box');
+            box.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                box.style.transform = 'scale(1.0)';
+            }, 100);
+        }
+
+        function submitBinChoice(chosenCategory) {
+            if (!currentItem) return;
+
+            const isCorrect = chosenCategory === currentItem.category;
+            gameProgress++;
+
+            if (isCorrect) {
+                gameScore += 10;
+                document.getElementById('game-score').innerText = gameScore;
+                showToast(`Benar! ${currentItem.name} adalah Sampah ${chosenCategory.toUpperCase()}`, 'success');
+                // Success pitch sound
+                playSynthSound(659.25, 'triangle', 0.1); // E5
+            } else {
+                showToast(`Kurang Tepat! ${currentItem.name} harusnya masuk kategori ${currentItem.category.toUpperCase()}`, 'error');
+                // Failure lower sound
+                playSynthSound(220, 'sawtooth', 0.25); // A3
+            }
+
+            document.getElementById('game-progress').innerText = `${gameProgress}/${maxGameItems}`;
+
+            // Small transition delay for smooth gameplay feel
+            setTimeout(() => {
+                nextGameRound();
+            }, 800);
+        }
+
+        function endGame() {
+            document.getElementById('game-active-view').classList.add('hidden');
+            document.getElementById('game-bins-row').classList.add('hidden');
+
+            const gameOver = document.getElementById('game-over-view');
+            gameOver.classList.remove('hidden');
+
+            document.getElementById('game-final-score').innerText = gameScore;
+
+            // Final Victory Sound
+            playSynthSound(523.25, 'sine', 0.15);
+            setTimeout(() => playSynthSound(659.25, 'sine', 0.15), 150);
+            setTimeout(() => playSynthSound(783.99, 'sine', 0.3), 300); // Solved!
+        }
+
+        // Smooth volunteer signups saving state and tracking analytics
+        function submitVolunteerForm(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('v-name').value.trim();
+            const phone = document.getElementById('v-phone').value.trim();
+            const domisili = document.getElementById('v-subdistrict').value;
+            const focus = document.getElementById('v-focus').value;
+            const reason = document.getElementById('v-reason').value.trim();
+            const agreed = document.getElementById('v-agree').checked;
+
+            if (name === '' || phone === '' || reason === '' || !agreed) {
+                showToast('Mohon lengkapi formulir pendaftaran relawan terlebih dahulu.', 'error');
+                return;
+            }
+
+            // Increment volunteer counts mock
+            appState.volunteerCount += 1;
+            updateTotalStatsDisplays();
+
+            // Clear input forms
+            document.getElementById('volunteer-form').reset();
+
+            showToast(`Pendaftaran Sukses! Halo Kak ${name}, Tim Korlap kami akan menghubungi nomor WA Anda segera.`, 'success');
+
+            // Scroll to stats dashboard to see the increase
+            document.getElementById('kalkulator').scrollIntoView({ behavior: 'smooth' });
+
+            // Audio sound play
+            playSynthSound(587.33, 'triangle', 0.2);
+        }
+
+    </script>
+</body>
+
+</html>
